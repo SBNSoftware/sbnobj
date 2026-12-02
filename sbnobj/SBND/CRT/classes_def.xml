@@ -92,6 +92,13 @@
     <version ClassVersion="11" checksum="2461267624"/>
     <version ClassVersion="10" checksum="1135665496"/>
   </class>
+<!-- CoordSet originally contained uninitialized padding bytes (uint8_t storage, 4 bytes filled) and the fComposition member was written to reco1 files with the uninitialized bytes
+    This rule makes sure old files still read correctly after the type switch to plain int, removing the padding bytes.
+    -->
+  <ioread targetClass="sbnd::crt::CRTCluster" sourceClass="sbnd::crt::CRTCluster" version="[-12]"
+    source="int fComposition;" target="fComposition" include="sbnobj/SBND/CRT/CRTEnums.hh" >
+    <![CDATA[{ fComposition = static_cast<sbnd::crt::CoordSet>(onfile.fComposition & 0xFF); }]]>
+  </ioread>
   <class name="std::vector<sbnd::crt::CRTCluster>"/>
   <class name="art::Wrapper<sbnd::crt::CRTCluster>"/>
   <class name="art::Wrapper<std::vector<sbnd::crt::CRTCluster> >"/>
