@@ -23,7 +23,7 @@ void sbn::timing::SelectFirstOpHitByTime(const recob::OpHit* const hit,
   // select the first ophit (by time) in each channel
   if (risemap.find(ch) != risemap.end())
   {
-    if (tr < risemap[ch])
+    if (ts + tr < risemap[ch])
     {
       risemap[ch] = ts + tr;
     }
@@ -52,8 +52,8 @@ int sbn::timing::getSideByChannel(const int channel)
 }
 
 // -----------------------------------------------------------------------------
-double sbn::timing::getFlashBunchTime(std::map<int, double> risemap,
-                                      std::vector<sbn::timing::PMTBeamSignal> RWMTimes)
+double sbn::timing::getFlashBunchTime(std::map<int, double> const& risemap,
+                                      std::vector<sbn::timing::PMTBeamSignal> const& RWMTimes)
 {
   // if no RWM info available, all pmt_start_time_rwm are invalid
   // return icarus::timing::NoTime as well for the flash
@@ -65,14 +65,14 @@ double sbn::timing::getFlashBunchTime(std::map<int, double> risemap,
   for (auto it = risemap.begin(); it != risemap.end(); it++){
     int ch = it->first;
     channels.push_back(ch);
-    auto rwm = RWMTimes.at(ch);
+    auto const& rwm = RWMTimes.at(ch);
     if (!rwm.isValid()){
         mf::LogTrace("PMTBeamSignal getFlashBunchTime") << "No RWM signal for channel " << ch << " "
                   << "(Crate " << rwm.crate << ", Board " << rwm.digitizerLabel
                   << ", SpecialChannel " << rwm.specialChannel << ")\n";
     }
-    float rwm_trigger = rwm.startTime; // rwm time w.r.t. trigger time [us]
-    float firstHitRisetime_trigger = it->second; // first opHit rise time w.r.t. trigger time [us]
+    double rwm_trigger = rwm.relTime; // rwm time w.r.t. trigger time [us]
+    double firstHitRisetime_trigger = it->second; // first opHit rise time w.r.t. trigger time [us]
     hit_rise_time_rwm.push_back(firstHitRisetime_trigger - rwm_trigger);
   }
 
@@ -89,7 +89,7 @@ double sbn::timing::getFlashBunchTime(std::map<int, double> risemap,
     // if any RWM copy is missing (therefore missing for an entire PMT crate),
     // it might not be possible to use the first hits (they might not have a RMW time)
     // so return icarus::timing::NoTime as in other bad cases
-    if (!RWMTimes[i].isValid())
+    if (!RWMTimes.at(ch).isValid())
       return sbn::timing::NoTime;
 
     // count hits separetely on the two walls

@@ -43,7 +43,10 @@
   
   <!-- PMTBeamSignal classes -->
   <class name ="art::Wrapper<vector<sbn::timing::PMTBeamSignal> >"/>
-  <class name ="sbn::timing::PMTBeamSignal"/>
+  <class name ="sbn::timing::PMTBeamSignal" ClassVersion="11" >
+   <version ClassVersion="11" checksum="4106443136"/>
+   <version ClassVersion="10" checksum="2454591593"/>
+  </class>
   <class name ="vector<sbn::timing::PMTBeamSignal>"/>
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
   <!-- copy&paste templates for: -->
