@@ -31,7 +31,7 @@ namespace sbnd::crt {
   // Often working in 1, 2 or 3 dimensions for CRT things, this enum allows us to define this easily.
   // It is defined like a bitset of flags such that the below operations can be defined usefully.
 
-  enum CoordSet : uint8_t {
+  enum CoordSet : int {
     kUndefinedSet = 0,
     kX   = 1,   // 001
     kY   = 2,   // 010
