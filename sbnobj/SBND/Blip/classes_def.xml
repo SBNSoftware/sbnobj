@@ -46,7 +46,8 @@
     ]]>
  </ioread>
 </class>
-<class name="blip::Blip" ClassVersion="10" >
+<class name="blip::Blip" ClassVersion="11" >
+ <version ClassVersion="11" checksum="3855960958"/>
  <version ClassVersion="10" checksum="2428317905"/>
  <!-- there is data with "version 10" around that was produced with sbndcode <v10_14_02_04
       that has a different blip::Blip definition;
