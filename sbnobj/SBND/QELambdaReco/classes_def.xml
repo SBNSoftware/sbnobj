@@ -1,0 +1,8 @@
+<lcgdict>
+  <class name="qelambda::QELambdaReco"/>
+  <class name="qelambda::QELambdaPID"/>
+
+  <class name="art::Wrapper<qelambda::QELambdaReco>"/>
+  <class name="art::Wrapper<qelambda::QELambdaPID>"/>
+
+</lcgdict>
